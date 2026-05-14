@@ -1,0 +1,46 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: white;
+  color: black;
+}
+
+main {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+input,
+textarea,
+button {
+  width: 100%;
+  display: block;
+  margin: 8px 0 16px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid black;
+  background: white;
+  color: black;
+  box-sizing: border-box;
+}
+
+button {
+  cursor: pointer;
+}
+
+section {
+  border-top: 1px solid black;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+
+.message {
+  border: 1px solid black;
+  margin-bottom: 10px;
+  padding: 10px;
+}
+
+.message p {
+  margin-bottom: 0;
+}

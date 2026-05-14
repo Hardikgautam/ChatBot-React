@@ -1,0 +1,340 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f7f6f3;
+  --panel: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --accent: #7c3aed;
+  --accent-dark: #5b21b6;
+  --accent-soft: rgba(124, 58, 237, 0.1);
+  --text: #374151;
+  --text-strong: #111827;
+  --muted: #6b7280;
+  --success: #16a34a;
+  --danger: #dc2626;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.shell {
+  width: min(100%, 720px);
+  height: min(860px, calc(100vh - 48px));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--panel);
+  overflow: hidden;
+  box-shadow: 0 16px 60px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.9);
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.header-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.header-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+  flex-shrink: 0;
+}
+.status-pill.online .dot {
+  background: var(--success);
+}
+
+/* Messages */
+.messages-area {
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fafaf8;
+}
+.row {
+  display: flex;
+}
+.row.user {
+  justify-content: flex-end;
+}
+.row.assistant {
+  justify-content: flex-start;
+}
+.bubble {
+  max-width: min(75%, 560px);
+  padding: 11px 14px 8px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-strong);
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+.row.user .bubble {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+  border-bottom-right-radius: 4px;
+}
+.row.assistant .bubble {
+  border-bottom-left-radius: 4px;
+}
+.bubble p {
+  white-space: pre-wrap;
+}
+.bubble time {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  opacity: 0.55;
+  text-align: right;
+}
+.row.assistant .bubble time {
+  text-align: left;
+}
+
+/* Thinking dots */
+.thinking {
+  min-width: 60px;
+}
+.thinking-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+}
+.thinking-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: bounce 1s infinite ease-in-out;
+}
+.thinking-dots span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.thinking-dots span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+@keyframes bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* Composer */
+.composer-section {
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+textarea {
+  width: 100%;
+  min-height: 48px;
+  max-height: 140px;
+  resize: vertical;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-strong);
+  background: #fff;
+  outline: none;
+  line-height: 1.4;
+}
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+button,
+.choose-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+  white-space: nowrap;
+}
+button:hover:not(:disabled),
+.choose-btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Upload box */
+.upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px dashed rgba(124, 58, 237, 0.4);
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+.upload-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.file-meta {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  text-align: left;
+}
+.file-meta strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-meta span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.ghost-btn {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--text-strong);
+}
+.ghost-btn:hover:not(:disabled) {
+  background: #f4f3f0;
+  transform: none;
+  box-shadow: none;
+}
+.upload-status {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: left;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+  }
+  .shell {
+    height: 100svh;
+    border-radius: 0;
+    border-inline: none;
+  }
+  .composer {
+    grid-template-columns: 1fr;
+  }
+  .composer button {
+    width: 100%;
+  }
+  .upload-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .upload-actions {
+    width: 100%;
+  }
+  .upload-actions button {
+    flex: 1;
+  }
+}
